@@ -17,6 +17,7 @@ const LEVEL_ORDER = { block: 0, effort: 1, note: 2 };
 const state = {
   model: null,
   source: '',
+  ignored: [],
   settings: loadSettings(),
   anonymize: false,
   filter: 'all',
@@ -484,7 +485,9 @@ function priceNote() {
 
 function renderLimits() {
   const { gaps } = state.model;
+  const ignored = state.ignored;
   setHtml('limits-out', html`
+    ${ignored.length ? html`<h3 class="subhead">Nicht verwendete Dateien</h3><p>${ignored.length === 1 ? 'Eine abgelegte Datei gehört' : `${ignored.length} abgelegte Dateien gehören`} nicht zu einem RVTools-Export und ${ignored.length === 1 ? 'wurde' : 'wurden'} übersprungen${state.anonymize ? '.' : `: ${ignored.join(', ')}.`}</p>` : ''}
     ${gaps.length ? html`<h3 class="subhead">Was in diesem Export fehlt</h3><ul>${gaps.map((g) => html`<li>${g.column ? `${g.sheet}, Spalte ${g.column}` : `Blatt ${g.sheet}`}: ${g.message}</li>`)}</ul>` : ''}
     <h3 class="subhead">Was die Prüfung grundsätzlich nicht sieht</h3>
     <ul>
@@ -563,20 +566,24 @@ function setStatus(text, error = false) {
 
 async function load(files, label) {
   setStatus(`Lese ${files.length === 1 ? files[0].name : `${files.length} Dateien`} …`);
+  let ignored = [];
   try {
-    const { exports, ignored } = await readExports(files);
-    const model = modelFromExports(exports);
+    const read = await readExports(files);
+    ignored = read.ignored;
+    const model = modelFromExports(read.exports);
     state.model = model;
     state.source = label;
+    state.ignored = ignored;
     state.names = buildNames(model);
     state.open.clear();
     state.filter = 'all';
     state.query = '';
-    setStatus(ignored.length ? `Nicht verwendet: ${ignored.join(', ')}` : '');
+    setStatus('');
     showReport();
   } catch (err) {
     console.error(err);
-    setStatus(`Die Datei ließ sich nicht auswerten: ${err.message}`, true);
+    const skipped = ignored.length ? ` Nicht als RVTools-Datei erkannt: ${ignored.join(', ')}.` : '';
+    setStatus(`Die Datei ließ sich nicht auswerten: ${err.message}${skipped}`, true);
   }
 }
 
