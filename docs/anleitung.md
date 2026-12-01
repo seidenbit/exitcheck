@@ -34,7 +34,7 @@ Statt Excel funktionieren auch die CSV-Dateien von *Export all to csv*. Legen Si
 
 ## 4. Exitcheck öffnen
 
-Öffnen Sie <https://uekala.github.io/exitcheck/>.
+Öffnen Sie <https://seidenbit.github.io/exitcheck/>.
 
 Die Seite rechnet vollständig im Browser und sendet nichts – ihre Content-Security-Policy verbietet jede Netzwerkverbindung. Wer ganz sicher gehen will, speichert sie über den Link ganz unten auf der Seite als Datei und öffnet diese Datei auf dem Admin-PC ohne Internet.
 
@@ -65,6 +65,6 @@ Ein RVTools-Export enthält VM- und Hostnamen, IP-Adressen, Betriebssysteme und 
 |---|---|
 | „Im Export fehlt das Blatt vInfo“ | Die Datei ist kein vollständiger Export, etwa nur ein einzelnes Blatt. Mit *Export all to Excel* neu exportieren. |
 | Kostenvergleich fehlt | Das Blatt vHost fehlt im Export. Vollständig exportieren. |
-| Zahlen wirken unplausibel | Bitte ein [Issue anlegen](https://github.com/uekala/exitcheck/issues) mit den **Spaltenüberschriften** der Blätter vInfo und vHost und der RVTools-Version – ohne Inhalte aus Ihrer Umgebung. |
+| Zahlen wirken unplausibel | Bitte ein [Issue anlegen](https://github.com/seidenbit/exitcheck/issues) mit den **Spaltenüberschriften** der Blätter vInfo und vHost und der RVTools-Version – ohne Inhalte aus Ihrer Umgebung. |
 
 [Zurück zur Übersicht](../README.md)
