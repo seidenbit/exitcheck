@@ -114,3 +114,7 @@ Der Quellcode liegt als ES-Module in `src/`; `tools/build.mjs` setzt sie mit Sty
 MIT – siehe [LICENSE](LICENSE). Die Schrift Barlow steht unter der SIL Open Font License ([assets/fonts/OFL.txt](assets/fonts/OFL.txt)).
 
 Kein Angebot von Broadcom, Microsoft, Proxmox oder Dell. VMware, vSphere, Hyper-V, Proxmox und RVTools sind Marken ihrer Inhaber.
+
+---
+
+Ein Projekt von [Seidenbit](https://seidenbit.de).
