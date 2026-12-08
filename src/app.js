@@ -565,7 +565,7 @@ function setStatus(text, error = false) {
 }
 
 async function load(files, label) {
-  setStatus(`Lese ${files.length === 1 ? files[0].name : `${files.length} Dateien`} …`);
+  setStatus(`Lese ${files.length === 1 ? (state.anonymize ? 'Datei' : files[0].name) : `${files.length} Dateien`} …`);
   let ignored = [];
   try {
     const read = await readExports(files);
@@ -582,7 +582,10 @@ async function load(files, label) {
     showReport();
   } catch (err) {
     console.error(err);
-    const skipped = ignored.length ? ` Nicht als RVTools-Datei erkannt: ${ignored.join(', ')}.` : '';
+    const notRecognized = state.anonymize
+      ? ` ${ignored.length === 1 ? 'Eine Datei wurde' : `${ignored.length} Dateien wurden`} nicht als RVTools-Datei erkannt.`
+      : ` Nicht als RVTools-Datei erkannt: ${ignored.join(', ')}.`;
+    const skipped = ignored.length ? notRecognized : '';
     setStatus(`Die Datei ließ sich nicht auswerten: ${err.message}${skipped}`, true);
   }
 }

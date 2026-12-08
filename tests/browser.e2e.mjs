@@ -85,8 +85,17 @@ const [cleanupHidden] = await Promise.all([page.waitForEvent('download'), page.c
 const cleanupHiddenCsv = readFileSync(await cleanupHidden.path(), 'utf8');
 for (const secret of ['file01', 'SAN-02', 'NFS+Archiv', 'alt-crm']) assert.ok(!cleanupHiddenCsv.includes(secret), `Name in Aufräumliste: ${secret}`);
 
-// Beispieldaten und Handy-Breite
+// Fehlerstatus nennt bei ausgeblendeten Namen keine Dateinamen
 await page.click('#again');
+const problemsBefore = problems.length;
+await page.setInputFiles('#file-input', { name: 'kunde-geheim.txt', mimeType: 'text/plain', buffer: Buffer.from('kein Export') });
+await page.waitForSelector('#status.is-error');
+const status = await page.textContent('#status');
+assert.match(status, /nicht als RVTools-Datei erkannt/i);
+assert.ok(!status.includes('kunde-geheim'), `Dateiname im Status trotz Ausblenden: ${status}`);
+problems.splice(problemsBefore); // erwarteter Fehler beim Einlesen
+
+// Beispieldaten und Handy-Breite
 await page.setViewportSize({ width: 390, height: 844 });
 await page.click('#example');
 await page.waitForSelector('#report:not([hidden]) .fleet');

@@ -4,6 +4,10 @@ Alle nennenswerten Änderungen an Exitcheck. Versionen folgen [Semantic Versioni
 
 ## Unveröffentlicht
 
+### Behoben
+
+- „Namen ausblenden“ gilt jetzt auch für die Statuszeile: Beim Einlesen und wenn eine Datei nicht ausgewertet werden kann, nennt sie keine Dateinamen mehr, sondern nur die Anzahl.
+
 ### Geändert
 
 - Die Adressen in README, Anleitung und im Werkzeug (Link „Anleitung“) zeigen auf `seidenbit.github.io/exitcheck` und `github.com/seidenbit/exitcheck`. Seit dem Umzug des Repos zu Seidenbit wird die Seite dort veröffentlicht.
