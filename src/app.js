@@ -283,7 +283,7 @@ function cleanupEntries(item) {
   const hasSize = item.entries.some((e) => e.sizeMiB !== null);
   const hasDetail = item.entries.some((e) => e.detail);
   const row = (e) => html`<tr><td class="${e.kind === 'file' ? 'path' : ''}">${cleanupName(e)}</td>${hasDetail ? html`<td>${e.kind === 'file' ? n(e.detail) || '–' : e.detail || '–'}</td>` : ''}${hasSize ? html`<td class="num">${e.sizeMiB === null ? '–' : fmtSize(e.sizeMiB)}</td>` : ''}</tr>`;
-  const head = html`<thead><tr><th>${{ vm: 'VM', datastore: 'Datastore', file: 'Datei' }[item.entries[0].kind]}</th>${hasDetail ? html`<th>${item.entries[0].kind === 'file' ? 'Datastore' : 'Angabe'}</th>` : ''}${hasSize ? html`<th class="num">${sizeHead}</th>` : ''}</tr></thead>`;
+  const head = html`<thead><tr><th scope="col">${{ vm: 'VM', datastore: 'Datastore', file: 'Datei' }[item.entries[0].kind]}</th>${hasDetail ? html`<th scope="col">${item.entries[0].kind === 'file' ? 'Datastore' : 'Angabe'}</th>` : ''}${hasSize ? html`<th scope="col" class="num">${sizeHead}</th>` : ''}</tr></thead>`;
   const table = (entries) => html`<div class="table-wrap"><table class="compact">${head}<tbody>${entries.map(row)}</tbody></table></div>`;
   const limit = 8;
   if (item.entries.length <= limit) return table(item.entries);
@@ -366,7 +366,7 @@ function renderEffort() {
   setHtml('effort-out', html`
     <p class="verdict-line">Rund <strong>${fmtDec(effort.days)} Personentage</strong> (${fmtNum(effort.hours)} Stunden), bei ${fmtEuro(s.rate)} je Stunde also <strong>${fmtEuro(effort.cost)}</strong>.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Posten</th><th class="num">Stunden</th></tr></thead>
+      <thead><tr><th scope="col">Posten</th><th scope="col" class="num">Stunden</th></tr></thead>
       <tbody>${rows.map(([label, hours]) => html`<tr><td>${label}</td><td class="num">${fmtDec(hours)}</td></tr>`)}</tbody>
     </table></div>
     <p class="small">${plural(effort.movedVms, 'VM', 'VMs')} mit zusammen ${fmtSize(effort.inUseMiB)} belegtem Speicher. Reine Kopierzeit bei ${fmtNum(s.throughputMBs)} MB/s: ${fmtHours(effort.copyHours)}, verteilt auf die Wartungsfenster. Jede VM ist während ihres Umzugs ausgeschaltet.</p>`);
@@ -414,13 +414,13 @@ function renderEnvironment() {
   setHtml('env-out', html`
     ${environment.length ? html`<ul class="env-list">${environment.map((e) => html`<li>${tag(e.level, LEVELS[e.level])}<strong>${t(e.title)}</strong><span class="detail">${t(e.detail)}</span></li>`)}</ul>` : ''}
     ${hostRows.length ? html`<h3 class="subhead">Hosts</h3><div class="table-wrap"><table>
-      <thead><tr><th>Host</th><th>Cluster</th><th>CPU</th><th class="num">Sockel × Kerne</th><th class="num">RAM</th><th>ESXi</th><th>Allgemeiner Support bis</th></tr></thead>
+      <thead><tr><th scope="col">Host</th><th scope="col">Cluster</th><th scope="col">CPU</th><th scope="col" class="num">Sockel × Kerne</th><th scope="col" class="num">RAM</th><th scope="col">ESXi</th><th scope="col">Allgemeiner Support bis</th></tr></thead>
       <tbody>${hostRows}</tbody></table></div>` : ''}
     ${dsRows.length ? html`<h3 class="subhead">Datastores</h3><div class="table-wrap"><table>
-      <thead><tr><th>Name</th><th>Typ</th><th class="num">Größe</th><th class="num">Belegt</th></tr></thead>
+      <thead><tr><th scope="col">Name</th><th scope="col">Typ</th><th scope="col" class="num">Größe</th><th scope="col" class="num">Belegt</th></tr></thead>
       <tbody>${dsRows}</tbody></table></div>` : ''}
     ${m.licenses.length ? html`<h3 class="subhead">Vorhandene VMware-Lizenzen</h3><div class="table-wrap"><table>
-      <thead><tr><th>Lizenz</th><th>Einheit</th><th class="num">Gesamt</th><th class="num">Genutzt</th><th>Ablauf</th></tr></thead>
+      <thead><tr><th scope="col">Lizenz</th><th scope="col">Einheit</th><th scope="col" class="num">Gesamt</th><th scope="col" class="num">Genutzt</th><th scope="col">Ablauf</th></tr></thead>
       <tbody>${m.licenses.map((l) => html`<tr><td>${l.name}</td><td>${l.costUnit || '–'}</td><td class="num">${l.total ?? '–'}</td><td class="num">${l.used ?? '–'}</td><td>${l.expiration || '–'}</td></tr>`)}</tbody>
       </table></div><p class="small">Lizenzschlüssel werden nicht angezeigt.</p>` : ''}`);
 }
@@ -471,7 +471,7 @@ function renderVms() {
     </tr>${open ? html`<tr class="detail"><td></td><td colspan="7">${findingDetails(vm)}</td></tr>` : ''}`;
   });
   setHtml('vm-out', html`<div class="table-wrap"><table>
-    <thead><tr><th>Status</th><th>VM</th><th>Betriebssystem</th><th class="num">vCPU</th><th class="num">RAM</th><th class="num">Belegt</th><th>Cluster</th><th>Befunde</th></tr></thead>
+    <thead><tr><th scope="col">Status</th><th scope="col">VM</th><th scope="col">Betriebssystem</th><th scope="col" class="num">vCPU</th><th scope="col" class="num">RAM</th><th scope="col" class="num">Belegt</th><th scope="col">Cluster</th><th scope="col">Befunde</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`);
 }
 
