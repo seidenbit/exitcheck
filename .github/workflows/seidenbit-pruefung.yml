@@ -2,6 +2,7 @@ name: Seidenbit-Prüfung
 
 on:
   pull_request:
+  workflow_dispatch:
   push:
     branches: [main]
   schedule:
