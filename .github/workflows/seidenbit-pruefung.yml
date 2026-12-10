@@ -1,0 +1,19 @@
+name: Seidenbit-Prüfung
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  pruefung:
+    uses: seidenbit/.github/.github/workflows/pruefung.yml@main
+    with:
+      # Open-Source-Projekt: ohne COMPLIANCE.md (kein Verkauf).
+      pflichtdateien: "README.md LICENSE THIRD_PARTY_NOTICES.md SECURITY.md CHANGELOG.md"
